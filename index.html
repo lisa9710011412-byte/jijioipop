@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你的性格能量地圖</title>
+    <style>
+        body {
+            font-family: '微軟正黑體', 'Microsoft JhengHei', sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+        }
+        .question p {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            padding: 8px 10px;
+            background-color: #fdfdfd;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .options label:hover {
+            background-color: #e0e6ea;
+        }
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #229a53;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e8f6f3;
+            border-radius: 10px;
+            border: 1px solid #d1e7dd;
+            display: none; /* 預設隱藏 */
+        }
+        #results h3 {
+            color: #27ae60;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        #results p {
+            margin-bottom: 10px;
+        }
+        .result-code {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #e67e22;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>你的性格能量地圖</h1>
+
+        <form id="quizForm">
+            <h2>🔹測驗題目（共 8 題）</h2>
+            <p>請依照第一直覺，選出最符合你的答案。</p>
+
+            <div class="question">
+                <p>1. 你在新環境裡的第一反應是？</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A" required> A. 主動跟大家互動，快速認識新朋友</label>
+                    <label><input type="radio" name="q1" value="B" required> B. 先觀察一下，慢慢才會開口</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>2. 當你遇到一個困難的問題時，你會：</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A" required> A. 馬上開始行動，邊做邊修正</label>
+                    <label><input type="radio" name="q2" value="B" required> B. 先想清楚計畫，再開始進行</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>3. 朋友臨時約你出門，你會：</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A" required> A. 覺得很期待，馬上答應</label>
+                    <label><input type="radio" name="q3" value="B" required> B. 猶豫一下，考慮自己的行程和心情</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>4. 你比較喜歡的工作方式是：</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A" required> A. 和大家一起討論、協作</label>
+                    <label><input type="radio" name="q4" value="B" required> B. 獨自安靜地完成</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>5. 在團體討論中，你通常：</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A" required> A. 很容易提出想法，主動發言</label>
+                    <label><input type="radio" name="q5" value="B" required> B. 多半先聽別人說，再慢慢補充</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>6. 朋友遇到煩惱找你時，你通常：</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="A" required> A. 給出實際的建議和解決辦法</label>
+                    <label><input type="radio" name="q6" value="B" required> B. 先傾聽，給對方情緒上的支持</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>7. 你對於「規劃」的態度是：</p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="A" required> A. 喜歡自由隨興，邊走邊看</label>
+                    <label><input type="radio" name="q7" value="B" required> B. 喜歡事先安排好，心裡比較安心</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>8. 在聚會結束後，你的感覺通常是：</p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="A" required> A. 很充實、很快樂，精力滿滿</label>
+                    <label><input type="radio" name="q8" value="B" required> B. 有點累，需要自己休息充電</label>
+                </div>
+            </div>
+
+            <button type="submit">查看我的性格能量地圖</button>
+        </form>
+
+        <div id="results">
+            <h3>🔹你的性格能量地圖結果🔹</h3>
+            <p id="extrovertIntrovertResult"></p>
+            <p id="thinkingFeelingResult"></p>
+            <p id="perceivingJudgingResult"></p>
+            <div class="result-code" id="personalityCode"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('quizForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 阻止表單預設提交行為
+
+            const answers = {
+                q1: document.querySelector('input[name="q1"]:checked')?.value,
+                q2: document.querySelector('input[name="q2"]:checked')?.value,
+                q3: document.querySelector('input[name="q3"]:checked')?.value,
+                q4: document.querySelector('input[name="q4"]:checked')?.value,
+                q5: document.querySelector('input[name="q5"]:checked')?.value,
+                q6: document.querySelector('input[name="q6"]:checked')?.value,
+                q7: document.querySelector('input[name="q7"]:checked')?.value,
+                q8: document.querySelector('input[name="q8"]:checked')?.value,
+            };
+
+            // 檢查所有題目是否都已作答
+            for (const key in answers) {
+                if (!answers[key]) {
+                    alert('請回答所有題目！');
+                    return;
+                }
+            }
+
+            let eCount = 0;
+            let iCount = 0;
+            let tCount = 0;
+            let fCount = 0;
+            let pChar = '';
+            let jChar = '';
+
+            // 計分
+            // 題目 1、3、4、5、8：A = 外向（E），B = 內向（I）
+            if (answers.q1 === 'A') eCount++; else iCount++;
+            if (answers.q3 === 'A') eCount++; else iCount++;
+            if (answers.q4 === 'A') eCount++; else iCount++;
+            if (answers.q5 === 'A') eCount++; else iCount++;
+            if (answers.q8 === 'A') eCount++; else iCount++;
+
+            // 題目 2、6：A = 理性（T），B = 感性（F）
+            if (answers.q2 === 'A') tCount++; else fCount++;
+            if (answers.q6 === 'A') tCount++; else fCount++;
+
+            // 題目 7：A = 自由（P），B = 規劃（J）
+            if (answers.q7 === 'A') pChar = 'P'; else jChar = 'J';
+
+            // 結果解讀
+            let eiResult = '';
+            let eiCode = '';
+            if (eCount > iCount) {
+                eiResult = '你偏向外向，喜歡和人互動，容易獲得能量。';
+                eiCode = 'E';
+            } else if (iCount > eCount) {
+                eiResult = '你偏向內向，傾向透過獨處恢復能量。';
+                eiCode = 'I';
+            } else {
+                eiResult = '你在外向與內向之間較為平衡，可能視情況而定。';
+                eiCode = '(E/I)'; // 這種情況可自行定義
+            }
+
+            let tfResult = '';
+            let tfCode = '';
+            if (tCount > fCount) {
+                tfResult = '你比較理性，思考問題以邏輯、效率為主。';
+                tfCode = 'T';
+            } else if (fCount > tCount) {
+                tfResult = '你比較感性，重視情感、氛圍與人際關係。';
+                tfCode = 'F';
+            } else {
+                tfResult = '你在理性與感性之間較為平衡。';
+                tfCode = '(T/F)'; // 這種情況可自行定義
+            }
+
+            let pjResult = '';
+            let pjCode = '';
+            if (pChar === 'P') {
+                pjResult = '你自由奔放，隨性而活，適合彈性環境。';
+                pjCode = 'P';
+            } else { // jChar === 'J'
+                pjResult = '你有計畫感，重視掌控與安全感。';
+                pjCode = 'J';
+            }
+
+            // 顯示結果
+            document.getElementById('extrovertIntrovertResult').innerText = `能量傾向：${eiResult}`;
+            document.getElementById('thinkingFeelingResult').innerText = `思考模式：${tfResult}`;
+            document.getElementById('perceivingJudgingResult').innerText = `生活態度：${pjResult}`;
+            document.getElementById('personalityCode').innerText = `你的性格代碼：${eiCode}${tfCode}${pjCode}`;
+
+            document.getElementById('results').style.display = 'block'; // 顯示結果區塊
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' }); // 平滑滾動到結果
+        });
+    </script>
+</body>
+</html>
